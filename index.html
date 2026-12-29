@@ -32,4 +32,614 @@ html, body { margin: 0; padding: 0; background: #FAF6F1; }
   --cd-shadow: 0 1px 2px rgba(60, 40, 30, 0.05), 0 10px 28px rgba(60, 40, 30, 0.05);
   background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); line-height: 1.5;
 }
-.cd-wrap { max-width: 70rem;
+.cd-wrap { max-width: 70rem; margin-inline: auto; padding: clamp(1rem, 4vw, 2.75rem); display: flex; flex-direction: column; gap: clamp(2.75rem, 7vw, 4.5rem); }
+.cd-page section, .cd-page header { scroll-margin-top: 4rem; }
+
+/* Hero */
+.cd-hero { position: relative; padding: clamp(1.5rem, 5vw, 3.5rem) 0 0; }
+.cd-hero::before { content: ""; position: absolute; width: clamp(14rem, 36vw, 26rem); aspect-ratio: 1; right: -4%; top: -6%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F3D9D6 0%, #F8ECE6 55%, transparent 72%); pointer-events: none; }
+.cd-hero::after { content: ""; position: absolute; width: clamp(7rem, 16vw, 12rem); aspect-ratio: 1; right: 22%; bottom: -14%; border-radius: 50%; background: radial-gradient(circle, rgba(124, 154, 134, 0.22) 0%, transparent 70%); pointer-events: none; }
+.cd-hero-in { position: relative; z-index: 1; max-width: 46rem; }
+.cd-kicker, .cd-eyebrow { margin: 0; font-size: var(--cds-font-size-caption); letter-spacing: 0.18em; text-transform: uppercase; color: var(--cd-ink); }
+.cd-title { margin: 0.7rem 0 1.1rem; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(2.9rem, 9vw, 5.2rem); line-height: 1; letter-spacing: -0.025em; }
+.cd-lead { margin: 0 0 1.3rem; font-size: clamp(1.1rem, 2.5vw, 1.4rem); line-height: 1.5; color: var(--color-fg); max-width: 38rem; }
+.cd-pills { list-style: none; padding: 0; margin: 0 0 1.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cd-pills li { padding: 0.3rem 0.9rem; border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid #E3CFCB; background: rgba(255, 255, 255, 0.7); color: var(--color-fg-muted); }
+.cd-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; }
+.cd-btn { display: inline-block; padding: 0.7rem 1.4rem; border-radius: 999px; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); text-decoration: none; background: var(--cd-ink); color: #fff; box-shadow: 0 6px 16px rgba(154, 74, 87, 0.28); transition: transform var(--cds-dur-slow) var(--cds-ease-out); }
+.cd-btn:hover { transform: translateY(-1px); }
+.cd-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+
+/* Nav */
+.cd-nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 1.5rem; overflow-x: auto; padding: 0.8rem 0; background: color-mix(in srgb, var(--color-bg) 94%, transparent); border-bottom: 1px solid var(--color-border-line); scrollbar-width: none; }
+.cd-nav::-webkit-scrollbar { display: none; }
+.cd-nav button { flex: none; font: inherit; font-size: var(--cds-font-size-caption); letter-spacing: 0.04em; color: var(--color-fg-muted); background: transparent; border: none; border-bottom: 2px solid transparent; padding: 0.15rem 0; cursor: pointer; }
+.cd-nav button:hover { color: var(--cd-ink); border-bottom-color: var(--cd-rose); }
+.cd-chip-btn { flex: none; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); background: #fff; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 0.3rem 0.9rem; cursor: pointer; }
+.cd-chip-btn:hover { color: var(--cd-ink); border-color: var(--cd-rose); }
+.cd-chip-btn[aria-pressed="true"] { color: #fff; background: var(--cd-ink); border-color: var(--cd-ink); }
+
+/* Headings */
+.cd-h { margin: 0.35rem 0 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(1.8rem, 4.4vw, 2.6rem); letter-spacing: -0.015em; line-height: 1.1; }
+.cd-note { margin: 0.4rem 0 var(--cds-gap-lg); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); max-width: 40rem; }
+.cd-card h3 { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.35rem; letter-spacing: -0.01em; }
+.cd-card .cd-note { margin-bottom: var(--cds-gap-md); font-size: var(--cds-font-size-caption); }
+
+/* Tiles */
+.cd-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 3rem); }
+@media (max-width: 44rem) { .cd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 22rem) { .cd-tiles { grid-template-columns: minmax(0, 1fr); } }
+.cd-tile { border-top: 1px solid #D9CCC0; padding-top: 1rem; }
+.cd-tile-label { margin: 0.35rem 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
+.cd-tile .cd-num { display: block; color: var(--color-fg); font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(2rem, 4.6vw, 2.75rem); line-height: 1; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+
+/* Cards and grids */
+.cd-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 18px; padding: clamp(1.1rem, 3vw, 1.75rem); box-shadow: var(--cd-shadow); container-type: inline-size; min-width: 0; }
+.cd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--cds-gap-lg); }
+.cd-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--cds-gap-lg); counter-reset: why; }
+.cd-why .cd-card p { margin: 0.55rem 0 0; color: var(--color-fg-muted); line-height: 1.6; }
+
+/* Tables */
+.cd-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+.cd-table th { text-align: left; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); letter-spacing: 0.06em; color: var(--color-fg-muted); padding: 0 var(--cds-pad-sm) var(--cds-pad-sm) 0; border-bottom: 1px solid #D9CCC0; }
+.cd-table td { vertical-align: top; padding: 0.8rem var(--cds-pad-sm) 0.8rem 0; border-bottom: 1px solid var(--color-border-line); font-variant-numeric: tabular-nums; }
+.cd-table tr:last-child td { border-bottom: none; }
+.cd-table tr[hidden] { display: none; }
+.cd-table td.cd-key { font-weight: var(--cds-font-weight-medium); }
+.cd-table td.cd-nowrap { white-space: nowrap; }
+.cd-results td:last-child { padding-left: 0.9rem; border-left: 2px solid var(--cd-sage); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.cd-results tr:last-child td:last-child { border-bottom: none; }
+.cd-filter { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: var(--cds-gap-lg); }
+
+/* Skill tags */
+.cd-skilllist { border-bottom: 1px solid #D9CCC0; }
+.cd-srow { display: grid; grid-template-columns: minmax(10rem, 15rem) 1fr; gap: 0.4rem 2rem; padding: 1.15rem 0; border-top: 1px solid #D9CCC0; }
+.cd-sname { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.3rem; letter-spacing: -0.01em; line-height: 1.25; }
+.cd-sline { margin: 0; align-self: center; line-height: 1.7; color: var(--color-fg); }
+.cd-skill-more { margin-top: 1.1rem; font: inherit; font-size: var(--cds-font-size-caption); color: var(--cd-ink); background: none; border: none; padding: 0.1rem 0; border-bottom: 1px solid var(--cd-rose); cursor: pointer; }
+.cd-skill-more:hover { color: var(--color-fg); border-bottom-color: var(--color-fg); }
+.cd-skill-more[hidden], .cd-skill-more span[hidden] { display: none; }
+@media (max-width: 36rem) { .cd-srow { grid-template-columns: 1fr; } }
+
+/* Experience as cards */
+.cd-cards { display: block; }
+.cd-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cd-cards tbody { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+.cd-cards tr { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; row-gap: 0.15rem; padding: 1.15rem 1.35rem; background: var(--color-panel); border: 1px solid var(--color-border-line); border-left: 3px solid var(--cd-rose); border-radius: 14px; box-shadow: var(--cd-shadow); }
+.cd-cards td { display: block; padding: 0; border: none; }
+.cd-cards td:nth-child(1) { grid-column: 1; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.35rem; letter-spacing: -0.01em; }
+.cd-cards td:nth-child(2) { grid-column: 1; color: var(--color-fg); }
+.cd-cards td:nth-child(3) { grid-column: 2; grid-row: 1 / 3; text-align: right; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: nowrap; padding-top: 0.3rem; }
+.cd-cards td:nth-child(4) { grid-column: 1 / -1; margin-top: 0.5rem; line-height: 1.6; color: var(--color-fg-muted); }
+.cd-cards td:nth-child(5) { grid-column: 1 / -1; margin-top: 0.7rem; }
+.cd-points { list-style: none; margin: 0; padding: 0.75rem 0 0; border-top: 1px solid var(--color-border-line); display: flex; flex-direction: column; gap: 0.45rem; }
+.cd-points li { position: relative; padding-left: 1.1rem; line-height: 1.55; }
+.cd-points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--cd-rose); }
+.cd-cards-wrap { container-type: inline-size; }
+
+/* Charts */
+.cd-chart { position: relative; }
+.cd-tl { min-height: 230px; }
+.cd-dollar { min-height: 190px; }
+.cd-tip { position: absolute; z-index: 2; max-width: 16rem; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: 10px; box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); }
+.cd-tip[hidden] { display: none; }
+.cd-tip-title { color: var(--cds-text-secondary); }
+
+/* Closing */
+.cd-close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; padding: clamp(1.5rem, 5vw, 2.75rem); border-radius: 22px; background: linear-gradient(135deg, #F6E6E3 0%, #F7EFE6 60%, #EDF1EA 100%); border: 1px solid #EBD9D4; }
+.cd-close p { margin: 0.4rem 0 0; color: var(--color-fg-muted); max-width: 34rem; }
+.cd-foot { padding-bottom: 1rem; text-align: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+
+@container (max-width: 40rem) {
+  .cd-hide-sm { display: none; }
+  .cd-table td.cd-nowrap { white-space: normal; }
+  .cd-cards td:nth-child(3) { grid-column: 1; grid-row: auto; text-align: left; white-space: normal; padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cd-btn { transition: none; } .cd-btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="cd-page">
+ <div class="cd-wrap">
+  <header class="cd-hero" id="top">
+    <div class="cd-hero-in">
+
+      <h1 class="cd-title">Wilawan Evans, PhD</h1>
+      <p class="cd-lead">I build governed, AI-ready data foundations: shared definitions, a semantic layer and certified data that people and AI tools can trust.</p>
+      <p class="cd-meta" style="max-width:38rem;margin:-0.4rem 0 1.3rem;font-size:var(--cds-font-size-body)">PhD industrial engineer with 10+ years managing programs, initiatives and projects, and leading data science and analytics teams at UPS, General Motors, Genworth Financial, Indeed and Cox Automotive.</p>
+      <ul class="cd-pills" aria-label="Focus areas">
+        <li>Program management</li>
+        <li>Data Science/Analytics</li>
+        <li>AI data readiness</li>
+        <li>Data governance</li>
+        <li>Team leadership</li>
+      </ul>
+      <div class="cd-cta">
+        <a class="cd-btn" href="mailto:owilawan@gmail.com">Email me</a>
+        <span class="cd-meta">owilawan@gmail.com</span>
+        <span class="cd-meta">Norfolk, Virginia</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="cd-nav" aria-label="Sections">
+    <button type="button" data-go="glance">Impact</button>
+    <button type="button" data-go="why">Strengths</button>
+    <button type="button" data-go="charts">Career</button>
+    <button type="button" data-go="experience">Experience</button>
+    <button type="button" data-go="results">Results</button>
+    <button type="button" data-go="skills">Skills</button>
+    <button type="button" data-go="education">Education</button>
+    <button type="button" data-go="awards">Awards</button>
+    <button type="button" data-go="research">Research</button>
+  </nav>
+
+  <section class="cd-tiles" id="glance" aria-label="Impact at a glance">
+    <div class="cd-tile">
+      <b class="cd-num" data-draw="tile" data-key="profit" data-source="highlights" data-field="value" data-where="key=profit">—</b>
+      <p class="cd-tile-label">Profit impact across my roles</p>
+    </div>
+    <div class="cd-tile">
+      <b class="cd-num" data-draw="tile" data-key="marketplace" data-source="highlights" data-field="value" data-where="key=marketplace">—</b>
+      <p class="cd-tile-label">Marketplace business I own analytics for</p>
+    </div>
+    <div class="cd-tile">
+      <b class="cd-num" data-draw="tile" data-key="disputes" data-source="highlights" data-field="value" data-where="key=disputes">—</b>
+      <p class="cd-tile-label">Fewer data discrepancy issues</p>
+    </div>
+    <div class="cd-tile">
+      <b class="cd-num" data-draw="tile" data-key="cost" data-source="highlights" data-field="value" data-where="key=cost">—</b>
+      <p class="cd-tile-label">Cost removed</p>
+    </div>
+    <div class="cd-tile">
+      <b class="cd-num" data-draw="tile" data-key="analysts" data-source="highlights" data-field="value" data-where="key=analysts">—</b>
+      <p class="cd-tile-label">Analysts developed</p>
+    </div>
+    <div class="cd-tile">
+      <b class="cd-num" data-draw="tile" data-key="rating" data-source="highlights" data-field="value" data-where="key=rating">—</b>
+      <p class="cd-tile-label">Leadership rating from direct reports</p>
+    </div>
+  </section>
+
+  <section id="why">
+    <p class="cd-kicker">Strengths</p>
+    <h2 class="cd-h">What I bring</h2>
+    <p class="cd-note">Hands-on Experiences and Knowledge</p>
+    <div class="cd-why">
+      <div class="cd-card">
+        <h3>Numbers leaders trust</h3>
+        <p>I standardize metrics across 20 business functions. Data discrepancy issues fell 90%, and 700+ stakeholders use one set of numbers.</p>
+      </div>
+      <div class="cd-card">
+        <h3>Data AI can use</h3>
+        <p>I map source data to shared definitions and own certified data products. AI tools find the right data, use the right definition and give answers people can check.</p>
+      </div>
+      <div class="cd-card">
+        <h3>Programs at Fortune 500 Scale</h3>
+        <p>I led and managed 20+ large-scale programs across 5 Fortune 500 companies. I led Product, Marketing, Sales, Corporate Strategy, Finance and Pricing, Data Science, and Engineering partners without direct authority.</p>
+      </div>
+      <div class="cd-card">
+        <h3>Teams that grow</h3>
+        <p>I developed 30+ analysts, data scientists and engineers, and built analytics teams from scratch. Direct reports rate my leadership 9.7 out of 10.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cd-grid" id="charts">
+    <section class="cd-card" id="timeline">
+      <h3>Career timeline</h3>
+      <p class="cd-note">One bar per role. The rose bar is my current role.</p>
+      <div class="cd-chart cd-tl" data-draw="timeline_chart" data-source="experience"></div>
+    </section>
+    <section class="cd-card" id="dollars">
+      <h3>Dollar impact by employer</h3>
+      <p class="cd-note">Profit impact in green, cost savings in orange. Hover a bar to see what drove it. My totals across all roles are $30M+ in profit impact and $1M+ in cost removed.</p>
+      <div class="cd-chart cd-dollar" data-draw="dollar_chart" data-source="impact_dollars"></div>
+    </section>
+  </div>
+
+    <section class="cd-card" id="education">
+      <h3>Education</h3>
+      <p class="cd-note">Dissertation: "A Real Option Dynamic Decision (RODD) for Operational Innovation."</p>
+      <table class="cd-table" data-source="education" data-row-key="degree">
+        <thead>
+          <tr>
+            <th data-field="degree">Program</th>
+            <th data-field="school">School</th>
+            <th data-field="year">Year</th>
+          </tr>
+        </thead>
+        <tbody data-draw="edu_rows"></tbody>
+      </table>
+    </section>
+
+  <section id="experience">
+    <p class="cd-kicker">Experience</p>
+    <h2 class="cd-h">Where I have worked</h2>
+    <p class="cd-note">Newest first. Each role lists what I led and what changed.</p>
+    <div class="cd-cards-wrap">
+      <table class="cd-table cd-cards" data-source="experience" data-row-key="company">
+        <thead>
+          <tr>
+            <th data-field="company">Company</th>
+            <th data-field="role">Role</th>
+            <th data-field="period">Dates</th>
+            <th data-field="scope">Scope</th>
+            <th data-field="points">Highlights</th>
+          </tr>
+        </thead>
+        <tbody data-draw="exp_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="results">
+    <p class="cd-kicker">Results</p>
+    <h2 class="cd-h">What changed because of my work</h2>
+    <p class="cd-note">Pick an employer to see only its results.</p>
+    <div class="cd-card">
+      <div class="cd-filter" role="group" aria-label="Filter by employer">
+        <button type="button" class="cd-chip-btn" data-co="" aria-pressed="true">All</button>
+        <button type="button" class="cd-chip-btn" data-co="Cox Automotive" aria-pressed="false">Cox Automotive</button>
+        <button type="button" class="cd-chip-btn" data-co="Indeed" aria-pressed="false">Indeed</button>
+        <button type="button" class="cd-chip-btn" data-co="General Motors" aria-pressed="false">General Motors</button>
+        <button type="button" class="cd-chip-btn" data-co="Genworth Financial" aria-pressed="false">Genworth</button>
+        <button type="button" class="cd-chip-btn" data-co="UPS" aria-pressed="false">UPS</button>
+        <button type="button" class="cd-chip-btn" data-co="UCF" aria-pressed="false">UCF</button>
+      </div>
+      <table class="cd-table cd-results" data-source="results" data-row-key="company,what">
+        <thead>
+          <tr>
+            <th data-field="company">Company</th>
+            <th data-field="what">What I did</th>
+            <th data-field="result">Result</th>
+          </tr>
+        </thead>
+        <tbody data-draw="result_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="cd-kicker">Skills</p>
+    <h2 class="cd-h">Tools and strengths</h2>
+    <p class="cd-note">The strengths and tools I use most.</p>
+    <div class="cd-skilllist" data-draw="skill_rows" data-source="skills"></div>
+    <button type="button" class="cd-skill-more" id="skills_toggle" aria-expanded="false"><span>Show every skill</span><span hidden>Show fewer</span></button>
+  </section>
+
+  <div class="cd-grid" id="background">
+    <section class="cd-card" id="certs">
+      <h3>Certifications and training</h3>
+      <p class="cd-note">Recent AI and data training, and earlier credentials.</p>
+      <table class="cd-table" data-source="certs" data-row-key="name">
+        <thead>
+          <tr>
+            <th data-field="name">Program</th>
+            <th class="cd-hide-sm" data-field="from">From</th>
+            <th data-field="year">Year</th>
+          </tr>
+        </thead>
+        <tbody data-draw="cert_rows"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="cd-card" id="awards">
+    <h3>Awards and recognition</h3>
+    <p class="cd-note">Honors from work and research.</p>
+    <table class="cd-table" data-source="awards" data-row-key="award,org">
+      <thead>
+        <tr>
+          <th data-field="award">Award</th>
+          <th class="cd-hide-sm" data-field="org">From</th>
+          <th data-field="year">Year</th>
+        </tr>
+      </thead>
+      <tbody data-draw="award_rows"></tbody>
+    </table>
+  </section>
+
+  <section id="research">
+    <p class="cd-kicker">Research</p>
+    <h2 class="cd-h">Research</h2>
+    <p class="cd-note">15 peer-reviewed articles and conference papers. Research focus: data readiness for AI agents, so agents find the right data, use the right definition and give answers people can check. Papers are listed under the author name W. Onkham.</p>
+    <div class="cd-grid">
+      <div class="cd-card">
+        <h3>Selected publications</h3>
+        <p class="cd-note">Five of the 15.</p>
+        <table class="cd-table" data-source="publications" data-row-key="title">
+          <thead>
+            <tr>
+              <th data-field="title">Title</th>
+              <th class="cd-hide-sm" data-field="venue">Where</th>
+              <th data-field="year">Year</th>
+            </tr>
+          </thead>
+          <tbody data-draw="pub_rows"></tbody>
+        </table>
+      </div>
+      <div class="cd-card">
+        <h3>Presentations and invited lectures</h3>
+        <p class="cd-note">Talks given to government and research audiences.</p>
+        <table class="cd-table" data-source="talks" data-row-key="title">
+          <thead>
+            <tr>
+              <th data-field="title">Talk</th>
+              <th class="cd-hide-sm" data-field="venue">Where</th>
+              <th data-field="year">Year</th>
+            </tr>
+          </thead>
+          <tbody data-draw="talk_rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="cd-close" id="contact">
+    <div>
+      <h2 class="cd-h">Let us talk</h2>
+      <p>I would be glad to talk about analytics, business intelligence and AI leadership roles.</p>
+    </div>
+    <a class="cd-btn" href="mailto:owilawan@gmail.com">Email me</a>
+  </section>
+  <p class="cd-foot">Wilawan Evans, PhD | Norfolk, Virginia</p>
+ </div>
+</div>
+
+<script>
+const DATA = {"highlights": [{"key": "marketplace", "value": "$900MM"}, {"key": "profit", "value": "$30M+"}, {"key": "cost", "value": "$1M+"}, {"key": "analysts", "value": "30+"}, {"key": "rating", "value": "9.7 out of 10"}, {"key": "disputes", "value": "90%"}], "experience": [{"company": "Cox Automotive", "short": "Cox Automotive", "role": "Senior Manager, Business Analytics", "period": "Nov 2023 to Present", "start": "2023-11-01", "end": "", "scope": "Autotrader and Kelley Blue Book, a $900MM marketplace business. Atlanta, GA (Remote).", "points": ["Led 10+ large projects for customer retention strategy. Built AI analytics with Cortex, Python and Streamlit, verified every output and handed prototypes to Engineering. Saved $700K+ through AI adoption and automation.", "Own the Power BI platform: 60+ certified dashboards and 1M+ report views a year. Removed $500K in reporting costs.", "Lead a program that standardizes KPIs across five business functions. Discrepancy tickets fell 90%. I own certified data as products for AI tools, so non-technical teams can use it properly.", "Data steward and Collibra power user. Work with Information Governance, Legal, Privacy and Security on metadata standards and data classification.", "Advise executives with forecasts and funnel insights that led to $10M in profit impact. Lead and coach a team of 10+."]}, {"company": "Indeed", "short": "Indeed", "role": "Senior Manager, Data Analytics and Strategy", "period": "Jul 2022 to Mar 2023", "start": "2022-07-01", "end": "2023-03-31", "scope": "Job Seeker business and advertising. Austin, TX (Remote).", "points": ["Built the Job Seeker analytics team from the ground up and set the OKRs and KPI framework.", "Mapped traffic, advertising and funnel data to shared definitions behind the forecasting models.", "Led the Multi-Touch Attribution project with Product, Marketing, Data Science and Engineering.", "Launched 5 dashboards that cut time to insight by 70%. Delivered $700K in AWS savings."]}, {"company": "General Motors", "short": "General Motors", "role": "Lead Business Intelligence", "period": "Jul 2021 to Jul 2022", "start": "2021-07-01", "end": "2022-07-31", "scope": "OnStar Insurance and global marketing. Detroit, MI (Remote).", "points": ["Mapped internal and external data sources to a common data model and managed schema changes in the ETL process.", "Built the cloud BI platform in 4 weeks instead of 12, with Engineering and Microsoft on architecture and security.", "Cut paid search cost by 68% and grew sales volume by 75% with attribution and funnel analysis.", "Automated manual reporting with Power Automate and Python, which raised partner efficiency by 80%."]}, {"company": "Genworth Financial", "short": "Genworth", "role": "Senior Manager, Data Science", "period": "Mar 2019 to Apr 2021", "start": "2019-03-01", "end": "2021-04-30", "scope": "Regulated insurer with 700+ users across 13 divisions. Richmond, VA.", "points": ["Led the COO-appointed Reporting and Analytics Transformation. Mapped 200+ reports to standard definitions and cut development time by 25%.", "Built fraud and risk models in Python and SQL that improved Special Investigation Unit effectiveness by 15%.", "Delivered risk insights to Customer Service, Claims, Finance and Compliance leaders.", "Informatica EDC data steward. Built and developed a team of 7 analysts and data scientists."]}, {"company": "United Parcel Service (UPS)", "short": "UPS", "role": "Lead Data Scientist", "period": "Jan 2015 to Mar 2019", "start": "2015-01-01", "end": "2019-03-31", "scope": "Advanced from Senior Analyst to Lead Data Scientist. Atlanta, GA and Richmond, VA.", "points": ["Directed analytics programs with $12M+ in profit impact across network design, revenue management and forecasting.", "Built and deployed machine learning demand forecasting models in Python and R with 99% accuracy.", "Improved data accuracy by 30% with metric catalogs and governance. Mentored a team of 15 analysts and data scientists."]}, {"company": "University of Central Florida", "short": "UCF", "role": "Graduate Research and Teaching Assistant", "period": "2010 to 2013", "start": "2010-08-01", "end": "2013-12-31", "scope": "Industrial Engineering and Management Systems. Orlando, FL.", "points": ["Researched real options and simulation models for operational innovation.", "Taught 4 courses, rated 5.0 out of 5.0. Developed course materials and mentored graduate students."]}], "results": [{"company": "Cox Automotive", "what": "Gave executives forecasts and funnel insights that shape product, go-to-market and revenue plans", "result": "$10M profit impact"}, {"company": "Cox Automotive", "what": "Built AI analytics with Cortex, Python and Streamlit and verified every output before handing prototypes to Engineering", "result": "$700K+ saved through AI adoption and automation"}, {"company": "Cox Automotive", "what": "Standardized KPIs across five business functions and reconciled the differences", "result": "90% fewer discrepancy tickets"}, {"company": "Cox Automotive", "what": "Automated reporting pipelines and added quality controls on Power BI and Snowflake", "result": "$500K in reporting costs removed"}, {"company": "Cox Automotive", "what": "Own the Power BI platform, with access controls and certification", "result": "60+ certified dashboards and 1M+ report views a year"}, {"company": "Cox Automotive", "what": "Own certified data as products for AI tools, mapped to shared definitions", "result": "Non-technical teams use the data properly"}, {"company": "Indeed", "what": "Launched 5 dashboards on standardized data models", "result": "70% faster time to insight"}, {"company": "Indeed", "what": "Modernized cloud data architecture", "result": "$700K in AWS savings"}, {"company": "Indeed", "what": "Led the multi-touch attribution project with Product, Marketing, Data Science and Engineering", "result": "Better pipeline and funnel visibility"}, {"company": "General Motors", "what": "Used attribution and funnel analysis for OnStar Insurance", "result": "68% lower paid search cost and 75% more sales volume"}, {"company": "General Motors", "what": "Built the cloud BI platform with Engineering and Microsoft", "result": "Delivered in 4 weeks instead of 12"}, {"company": "General Motors", "what": "Automated manual reporting with Power Automate and Python", "result": "80% better partner efficiency"}, {"company": "General Motors", "what": "Mapped internal and external data to a common data model and managed schema changes", "result": "Consistent metrics through ETL changes"}, {"company": "Genworth Financial", "what": "Led the COO-appointed reporting and analytics transformation across 13 divisions", "result": "200+ reports mapped to standard definitions, 25% faster development"}, {"company": "Genworth Financial", "what": "Built fraud and risk models in Python and SQL", "result": "15% better Special Investigation Unit effectiveness"}, {"company": "Genworth Financial", "what": "Delivered risk insights for Customer Service, Claims, Finance and Compliance", "result": "Shaped policy, adjudication and risk decisions"}, {"company": "UPS", "what": "Directed analytics programs in network design, revenue management and forecasting", "result": "$12M+ profit impact"}, {"company": "UPS", "what": "Built and deployed machine learning demand forecasting models in Python and R", "result": "99% accuracy, featured in MIT Technology Review"}, {"company": "UPS", "what": "Improved data access and governance with metric catalogs", "result": "30% better data accuracy"}, {"company": "UCF", "what": "Taught financial engineering and modeling simulation and researched real options", "result": "4 courses rated 5.0 out of 5.0, 15 papers published"}], "impact_dollars": [{"label": "UPS profit", "kind": "profit", "amount_m": 12, "display": "$12M+", "note": "Profit impact from analytics programs in network design, revenue management and forecasting."}, {"label": "Cox Automotive profit", "kind": "profit", "amount_m": 10, "display": "$10M", "note": "Profit impact from forecasts and funnel insights for executives."}, {"label": "Cox Automotive AI adoption saved", "kind": "saved", "amount_m": 0.7, "display": "$700K+", "note": "Saved through AI adoption and automation."}, {"label": "Cox Automotive reporting cost saved", "kind": "saved", "amount_m": 0.5, "display": "$500K", "note": "Reporting costs removed by automating pipelines and adding quality controls."}, {"label": "Indeed cost saved", "kind": "saved", "amount_m": 0.7, "display": "$700K", "note": "AWS savings from modernizing cloud data architecture."}], "skills": [{"category": "Program and project management", "skills": "Program management, initiative management, project management, technical roadmap, requirements and specifications, acceptance criteria, cross-functional partnership, matrixed leadership, Agile, Lean and Six Sigma"}, {"category": "Information modeling and integration", "skills": "Semantic layer, semantic and ontology mapping, cross-system identity and linkage, schema evolution, data products, ETL"}, {"category": "Quality and governance", "skills": "Data quality controls, metric catalogs, lineage, metadata standards, data classification, row-level access, Atlan, Collibra, Informatica EDC"}, {"category": "AI and research methods", "skills": "AI data readiness, large language models, machine learning, forecasting, scenario modeling, anomaly and fraud detection, simulation, econometrics, real options"}, {"category": "Tools and programming", "skills": "Snowflake, Cortex, Streamlit, Databricks, Azure, AWS, Google Cloud, Power BI, Tableau, Alteryx, Power Automate, Claude, Copilot Premium, AWS Quick, SQL, Python, R"}, {"category": "Technical leadership", "skills": "Technical roadmap, requirements and specifications, acceptance criteria, matrixed leadership, executive communication, Agile"}, {"category": "Business and commercial", "skills": "Customer retention, revenue forecasting, pricing and marketing analytics, competitive intelligence, market research, consumer behavior, risk mitigation, profit optimization, supply chain optimization, cost modeling"}], "education": [{"degree": "PhD, Industrial Engineering (Financial Engineering)", "school": "University of Central Florida", "year": "2013"}, {"degree": "MEng, Engineering Management", "school": "Old Dominion University", "year": "2010"}, {"degree": "MA, Economics", "school": "Old Dominion University", "year": "2007"}, {"degree": "BS, Food Science and Technology", "school": "Chiang Mai University, Thailand", "year": "2003"}], "certs": [{"name": "Claude Code and artifact development", "from": "", "year": "2026"}, {"name": "Cortex Code and Snowflake-AI integration", "from": "", "year": "2026"}, {"name": "Co-Pilot M365 and OpenAI with Business and Data Analytics", "from": "", "year": "2026"}, {"name": "Agile Methodology", "from": "", "year": "2021"}, {"name": "Data Science and Analytics in the Insurance Industry", "from": "Microsoft and Genworth", "year": "2020"}, {"name": "Data Science in Supply Chain Industry", "from": "Georgia Tech University", "year": "2017"}, {"name": "Lean and Six Sigma", "from": "", "year": "2015"}], "awards": [{"award": "Nominated for Employee of the Year", "org": "Cox Automotive", "year": "2026"}, {"award": "Star Employee of the Month", "org": "General Motors, Global Innovation and Growth", "year": "2021"}, {"award": "Hand-picked by the COO to lead the Data Analytics and Reporting Transformation", "org": "Genworth Financial", "year": "2020"}, {"award": "Demand forecasting AI project featured in MIT Technology Review", "org": "UPS", "year": "2018"}, {"award": "Selected as Lead Data Scientist, 7 of 50 analysts", "org": "UPS", "year": "2018"}, {"award": "Best Paper Award", "org": "Industrial and Systems Engineering Research Conference", "year": "2014"}, {"award": "Excellence in Graduate Student Teaching Award", "org": "University of Central Florida", "year": "2013"}, {"award": "David T. and Jane M. Donaldson Memorial Scholarship", "org": "University of Central Florida", "year": "2012 to 2013"}, {"award": "Research and Teaching Fellowship", "org": "University of Central Florida", "year": "2010 to 2013"}, {"award": "Research and Teaching Fellowship", "org": "Old Dominion University", "year": "2008 to 2010"}, {"award": "Golden Key International Honor Society and Delta Epsilon Iota Academic Honor Society", "org": "Honor societies", "year": ""}], "publications": [{"title": "A Framework for Operational Innovation Selection Using Real Option Dynamic Decision", "venue": "IIE Annual Research Conference, Montreal, Canada", "year": "2014"}, {"title": "International Technology Investments Using Real Options", "venue": "Journal of Management and Engineering Integration", "year": "2013"}, {"title": "A Framework for Measuring the Value-Added of Knowledge Processes with Analysis of Process Interactions and Dynamics", "venue": "System Dynamics Society International Conference, Cambridge, MA", "year": "2013"}, {"title": "Economics of Human Performance in System Acquisition Process", "venue": "Work: A Journal of Prevention, Assessment and Rehabilitation", "year": "2012"}, {"title": "An Information Technology Infrastructure Library (ITIL) Model based Framework for Improving Rural Healthcare System", "venue": "IIE Annual Research Conference, Orlando, FL", "year": "2012"}], "talks": [{"title": "Data Analytics: Challenges vs. Solutions", "venue": "NIST/OAGi Workshop, U.S. Department of Commerce", "year": "2018"}, {"title": "A Real Option Dynamic Decision (RODD) for Operational Innovation", "venue": "NIST, Gaithersburg, MD", "year": "2013"}, {"title": "Invited lectures and oral presentations", "venue": "UCF and international conferences (IIE, System Dynamics Society, HFES)", "year": "2011 to 2014"}]};
+window.dash = (() => {
+  const drawers = new Map();
+  const run = (name, el) => { const fn = drawers.get(name); if (fn) fn(el); };
+  return {
+    colors: ['#B5656F', '#7C9A86'],
+    data: (id) => ({ status: DATA[id] ? 'ok' : 'missing', data: DATA[id] || [], message: '', refreshing: false, meta: [] }),
+    draw: (name, fn) => {
+      if (fn) drawers.set(name, fn);
+      document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => run(name, el));
+    },
+    setLink: (id) => { try { history.replaceState(null, '', '#' + id); } catch (e) {} },
+    params: () => ({}), setParams: () => {}, resetParams: () => {}, onData: (fn) => fn(), refresh: () => {},
+    watch: () => {
+      document.querySelectorAll('[data-draw]').forEach((el) => {
+        let w = el.clientWidth;
+        new ResizeObserver(() => {
+          const nw = el.clientWidth;
+          if (nw !== w) { w = nw; run(el.dataset.draw, el); }
+        }).observe(el);
+      });
+    }
+  };
+})();
+</script>
+<script>
+const ROSE = '#B5656F';
+const SAGE = '#7C9A86';
+const GREEN = '#2E8B57';
+const ORANGE = '#D9822B';
+
+document.querySelectorAll('.cd-nav [data-go]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const t = document.getElementById(b.dataset.go);
+    if (!t) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    dash.setLink(t.id);
+  });
+});
+
+let activeCo = '';
+const chips = document.querySelectorAll('.cd-filter .cd-chip-btn');
+chips.forEach((c) => {
+  c.addEventListener('click', () => {
+    activeCo = c.dataset.co || '';
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    dash.draw('result_rows');
+  });
+});
+
+dash.draw('tile', (el) => {
+  const g = dash.data('highlights');
+  const row = g.status === 'ok' ? g.data.find((r) => r.key === el.dataset.key) : null;
+  el.textContent = row ? String(row.value) : '—';
+});
+
+const fillRows = (tbody, id, cols, narrowHidden, nowrap) => {
+  const g = dash.data(id);
+  tbody.replaceChildren();
+  if (g.status !== 'ok') return;
+  for (const row of g.data) {
+    const tr = document.createElement('tr');
+    cols.forEach((c, i) => {
+      const td = document.createElement('td');
+      td.textContent = row[c] == null ? '' : String(row[c]);
+      if (i === 0) td.className = 'cd-key';
+      if (nowrap.includes(c)) td.classList.add('cd-nowrap');
+      if (narrowHidden.includes(c)) td.classList.add('cd-hide-sm');
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  }
+};
+dash.draw('exp_rows', (el) => {
+  fillRows(el, 'experience', ['company', 'role', 'period', 'scope'], [], []);
+  const g = dash.data('experience');
+  if (g.status !== 'ok') return;
+  [...el.children].forEach((tr, i) => {
+    const pts = g.data[i] && Array.isArray(g.data[i].points) ? g.data[i].points : [];
+    const td = document.createElement('td');
+    const ul = document.createElement('ul');
+    ul.className = 'cd-points';
+    for (const p of pts) {
+      const li = document.createElement('li');
+      li.textContent = String(p);
+      ul.appendChild(li);
+    }
+    td.appendChild(ul);
+    tr.appendChild(td);
+  });
+});
+dash.draw('result_rows', (el) => {
+  fillRows(el, 'results', ['company', 'what', 'result'], [], []);
+  for (const tr of el.children) {
+    tr.hidden = !!activeCo && tr.firstElementChild.textContent !== activeCo;
+  }
+});
+let allSkills = false;
+const skillsToggle = document.getElementById('skills_toggle');
+if (skillsToggle) {
+  skillsToggle.addEventListener('click', () => {
+    allSkills = !allSkills;
+    skillsToggle.setAttribute('aria-expanded', String(allSkills));
+    const parts = skillsToggle.querySelectorAll('span');
+    if (parts[0]) parts[0].hidden = allSkills;
+    if (parts[1]) parts[1].hidden = !allSkills;
+    dash.draw('skill_rows');
+  });
+}
+dash.draw('skill_rows', (el) => {
+  const g = dash.data('skills');
+  el.replaceChildren();
+  if (g.status !== 'ok') return;
+  for (const row of g.data) {
+    const all = String(row.skills).split(', ');
+    const list = allSkills ? all : all.slice(0, 5);
+    const wrap = document.createElement('div');
+    wrap.className = 'cd-srow';
+    const h = document.createElement('h3');
+    h.className = 'cd-sname';
+    h.textContent = String(row.category);
+    const p = document.createElement('p');
+    p.className = 'cd-sline';
+    p.textContent = list.join('  \u00b7  ');
+    wrap.append(h, p);
+    el.appendChild(wrap);
+  }
+});
+dash.draw('edu_rows', (el) => fillRows(el, 'education', ['degree', 'school', 'year'], [], ['year']));
+dash.draw('award_rows', (el) => fillRows(el, 'awards', ['award', 'org', 'year'], ['org'], ['year']));
+dash.draw('cert_rows', (el) => fillRows(el, 'certs', ['name', 'from', 'year'], ['from'], ['year']));
+dash.draw('pub_rows', (el) => fillRows(el, 'publications', ['title', 'venue', 'year'], ['venue'], ['year']));
+dash.draw('talk_rows', (el) => fillRows(el, 'talks', ['title', 'venue', 'year'], ['venue'], ['year']));
+
+const makeTip = (el) => {
+  const tip = document.createElement('div');
+  tip.className = 'cd-tip';
+  tip.hidden = true;
+  el.appendChild(tip);
+  return {
+    show(event, title, line) {
+      tip.replaceChildren();
+      const a = document.createElement('div');
+      a.className = 'cd-tip-title';
+      a.textContent = title;
+      const b = document.createElement('div');
+      b.textContent = line;
+      tip.append(a, b);
+      tip.hidden = false;
+      const r = el.getBoundingClientRect();
+      let left = event.clientX - r.left + 12;
+      left = Math.max(0, Math.min(left, el.clientWidth - tip.offsetWidth - 4));
+      tip.style.left = left + 'px';
+      tip.style.top = (event.clientY - r.top + 14) + 'px';
+    },
+    hide() { tip.hidden = true; }
+  };
+};
+
+dash.draw('timeline_chart', (el) => {
+  const g = dash.data('experience');
+  el.replaceChildren();
+  if (g.status !== 'ok' || !g.data.length) { el.textContent = '—'; return; }
+  const parse = (s) => (s ? new Date(s + 'T00:00:00Z') : new Date());
+  const rows = g.data.map((d) => ({ ...d, s: parse(d.start), e: parse(d.end), current: !d.end }))
+    .sort((a, b) => b.s - a.s);
+  const w = Math.max(el.clientWidth, 280);
+  const rowH = 34, axisH = 26, pad = 4;
+  const h = rows.length * rowH + axisH + pad;
+  const svg = d3.select(el).append('svg')
+    .attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`)
+    .attr('role', 'img').attr('aria-label', 'Career timeline, one bar per role');
+  const measure = (s) => {
+    const t = svg.append('text').style('font-size', 'var(--cds-font-size-caption)').text(s);
+    const n = t.node().getComputedTextLength();
+    t.remove();
+    return n;
+  };
+  const labelW = Math.ceil(d3.max(rows, (d) => measure(d.short))) + 12;
+  const x = d3.scaleUtc([d3.min(rows, (d) => d.s), d3.max(rows, (d) => d.e)], [labelW, w - 14]).nice(d3.utcYear);
+  const axisY = pad + rows.length * rowH;
+  const step = w < 420 ? 4 : 2;
+  const axis = svg.append('g').attr('transform', `translate(0,${axisY})`)
+    .call(d3.axisBottom(x).ticks(d3.utcYear.every(step)).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0))
+    .attr('font-size', null).attr('font-family', null);
+  axis.select('.domain').attr('stroke', 'var(--cds-chart-axis)');
+  axis.selectAll('.tick line').attr('stroke', 'var(--cds-chart-axis)');
+  axis.selectAll('text').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)');
+  svg.append('g').selectAll('line').data(x.ticks(d3.utcYear.every(step))).join('line')
+    .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', pad).attr('y2', axisY)
+    .attr('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
+
+  const row = svg.append('g').selectAll('g').data(rows).join('g')
+    .attr('transform', (d, i) => `translate(0,${pad + i * rowH})`);
+  row.append('text')
+    .attr('x', labelW - 8).attr('y', rowH / 2).attr('dy', '0.32em').attr('text-anchor', 'end')
+    .style('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)')
+    .text((d) => d.short);
+  row.append('rect')
+    .attr('x', (d) => x(d.s)).attr('y', 6).attr('height', rowH - 12).attr('rx', 8)
+    .attr('width', (d) => Math.max(x(d.e) - x(d.s), 4))
+    .attr('fill', (d) => (d.current ? ROSE : 'var(--cds-chart-muted)'));
+
+  const tip = makeTip(el);
+  row.append('rect').attr('x', 0).attr('width', w).attr('height', rowH).attr('fill', 'transparent')
+    .on('pointermove', (event, d) => tip.show(event, d.company, d.role + ', ' + d.period))
+    .on('pointerleave', () => tip.hide());
+});
+
+dash.draw('dollar_chart', (el) => {
+  const g = dash.data('impact_dollars');
+  el.replaceChildren();
+  if (g.status !== 'ok' || !g.data.length) { el.textContent = '—'; return; }
+  const rows = g.data;
+  const w = Math.max(el.clientWidth, 260);
+  const rowH = 46, pad = 4;
+  const h = rows.length * rowH + pad * 2;
+  const svg = d3.select(el).append('svg')
+    .attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`)
+    .attr('role', 'img').attr('aria-label', 'Profit impact and cost savings by employer');
+  const measure = (s) => {
+    const t = svg.append('text').style('font-size', 'var(--cds-font-size-caption)').text(s);
+    const n = t.node().getComputedTextLength();
+    t.remove();
+    return n;
+  };
+  const endW = Math.ceil(d3.max(rows, (d) => measure(d.display))) + 10;
+  const x = d3.scaleLinear([0, d3.max(rows, (d) => d.amount_m)], [0, Math.max(w - endW - 4, 20)]);
+  const color = (d) => (d.kind === 'profit' ? GREEN : ORANGE);
+
+  const row = svg.append('g').selectAll('g').data(rows).join('g')
+    .attr('transform', (d, i) => `translate(0,${pad + i * rowH})`);
+  row.append('text')
+    .attr('x', 0).attr('y', 14)
+    .style('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)')
+    .text((d) => d.label);
+  row.append('rect')
+    .attr('x', 0).attr('y', 22).attr('height', 16).attr('rx', 8)
+    .attr('width', (d) => Math.max(x(d.amount_m), 3)).attr('fill', color);
+  row.append('text')
+    .attr('x', (d) => Math.max(x(d.amount_m), 3) + 6).attr('y', 30).attr('dy', '0.32em')
+    .style('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)')
+    .text((d) => d.display);
+
+  const tip = makeTip(el);
+  row.append('rect').attr('x', 0).attr('width', w).attr('height', rowH).attr('fill', 'transparent')
+    .on('pointermove', (event, d) => tip.show(event, d.label + ', ' + d.display, d.note))
+    .on('pointerleave', () => tip.hide());
+});
+</script>
+<script>dash.watch();</script>
+</body>
+</html>
